@@ -72,14 +72,7 @@ enum WorkoutImageSeries: String, CaseIterable, Identifiable, Equatable {
     }
 
     var resourceSubdirectory: String? {
-        switch self {
-        case .classic:
-            return "ShoulderWorkout/Classic"
-        case .nobra:
-            return "ShoulderWorkout/Nobra"
-        case .biki:
-            return "ShoulderWorkout/Bikini"
-        }
+        nil
     }
 }
 

@@ -220,8 +220,14 @@ struct BreakOverlayView: View {
 
     private var workoutNSImage: NSImage? {
         let imageSelection = workoutImageSelection
+        let name = imageSelection.series.resourceName(for: imageSelection.imageIndex)
+        
+        if let image = Bundle.module.image(forResource: NSImage.Name(name)) {
+            return image
+        }
+        
         guard let url = Bundle.module.url(
-            forResource: imageSelection.series.resourceName(for: imageSelection.imageIndex),
+            forResource: name,
             withExtension: imageSelection.series.resourceExtension,
             subdirectory: imageSelection.series.resourceSubdirectory
         ) else {
