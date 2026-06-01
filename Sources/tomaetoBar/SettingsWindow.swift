@@ -28,7 +28,7 @@ final class SettingsWindowController: NSObject {
         newWindow.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         newWindow.isReleasedWhenClosed = false
         newWindow.level = .floating
-        newWindow.setContentSize(NSSize(width: 480, height: 420))
+        newWindow.setContentSize(NSSize(width: 480, height: 720))
         newWindow.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         newWindow.center()
         activateAppAndFront(newWindow)

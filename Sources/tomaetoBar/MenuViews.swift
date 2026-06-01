@@ -430,10 +430,36 @@ struct SettingsView: View {
                     )
                 )
             }
+
+            Section("Permissions (権限の再設定)") {
+                Button(action: {
+                    #if canImport(AppKit)
+                    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+                        NSWorkspace.shared.open(url)
+                    }
+                    #endif
+                }) {
+                    Text("アクセシビリティ設定を開く (再生停止など)")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                
+                Button(action: {
+                    #if canImport(AppKit)
+                    if let url = URL(string: "x-apple.systempreferences:com.apple.preference.notifications") {
+                        NSWorkspace.shared.open(url)
+                    }
+                    #endif
+                }) {
+                    Text("通知設定を開く")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            
+            Spacer().frame(height: 20)
         }
         .formStyle(.grouped)
         .padding(8)
-        .frame(width: 480, height: 560, alignment: .top)
+        .frame(width: 480, height: 720, alignment: .top)
     }
 }
 
